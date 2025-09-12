@@ -2,17 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Xml.Serialization;
-using JetBrains.Annotations;
+
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     int speed;
     int score;
-    public int coins;
+    int coins;
     int maxCore;
     bool gameOver;
     private string path;
@@ -24,7 +23,6 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(this);
     }
     void Start()
     {
@@ -40,14 +38,7 @@ public class GameManager : MonoBehaviour
     {
 
     }
-    public float GetScore()
-    {
-        return score;
-    }
-    public float Getspeed()
-    {
-        return speed;
-    }
+  
     IEnumerator Score()
     {
         while (!gameOver)
@@ -59,8 +50,10 @@ public class GameManager : MonoBehaviour
     }
     public void GameOver()
     {
+
         Time.timeScale = 0;
         gameOver = true;
+        UIManager.Instance.ActiveGameOverPanel();
         if (score > maxCore)
         {
             maxCore = score;
@@ -82,14 +75,29 @@ public class GameManager : MonoBehaviour
         {
             string json = File.ReadAllText(path);
             SaveData data = JsonUtility.FromJson<SaveData>(json);
+            Debug.Log(data);
             maxCore = data.GetHightScore();
-
         }
         else
         {
             maxCore = 0;
         }
     }
+    public void PlayerAgain()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        UIManager.Instance.DeActiveGameOverPanel();
+        Time.timeScale = 1;
+       
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+
+    /// <summary>
+    ///  Getter and Setter
+    /// </summary>
     public void GiveCoin()
     {
         coins += 1;
@@ -98,5 +106,12 @@ public class GameManager : MonoBehaviour
     {
         return coins;
     }
-
+      public float GetScore()
+    {
+        return score;
+    }
+    public float Getspeed()
+    {
+        return speed;
+    }
 }

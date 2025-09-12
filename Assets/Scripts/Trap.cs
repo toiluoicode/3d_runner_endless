@@ -18,7 +18,7 @@ public class Trap : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Time.timeScale = 0f;
+            GameManager.Instance.GameOver();
         }
     }
 }

@@ -43,7 +43,7 @@ public class ChunkManager : MonoBehaviour
             GameObject gameObject = Instantiate(prefabsList[indexPrefabsList], transform);
             gameObject.SetActive(false);
             objPoolQueue.Enqueue(gameObject);
-            if (indexPrefabsList == 2)
+            if (indexPrefabsList == 3)
             {
                 indexPrefabsList = 0;
             }
