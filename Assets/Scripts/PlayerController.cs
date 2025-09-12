@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         IsGround();
-        Debug.Log(IsGrounded); 
         Sliding();
         Jump();
         MoveDirection();

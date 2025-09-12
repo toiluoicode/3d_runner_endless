@@ -5,7 +5,14 @@ using UnityEngine;
 public class Chunk : MonoBehaviour
 {
     GameObject player;
-    
+    [SerializeField]
+    private List<CoinCollection> coinCollections;
+    void OnEnable()
+    {
+        for (int i = 0; i < coinCollections.Count;i++) {
+            coinCollections[i].ActiveCoins();
+        }
+    }
     void Start()
     {
         player = GameObject.FindWithTag("Player");
