@@ -31,6 +31,9 @@ public class UIManager : MonoBehaviour
     {
         score.text = "Score " + GameManager.Instance.GetScore().ToString();
         speed.text = "Speed " + GameManager.Instance.Getspeed().ToString();
+        coins.text = "Coins " + GameManager.Instance.GetCoins().ToString();
+
+        
 
     }
     public void ActiveGameOverPanel()
