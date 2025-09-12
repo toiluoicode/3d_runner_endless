@@ -8,9 +8,15 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; set; }
     [SerializeField] private TextMeshProUGUI score;
     [SerializeField] private TextMeshProUGUI speed;
+    [SerializeField] private TextMeshProUGUI coins;
+    [SerializeField] private GameObject gameOverPanel;
+    void Awake()
+    {
+       
+    }
     void Start()
     {
-        
+         gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -18,5 +24,6 @@ public class UIManager : MonoBehaviour
     {
         score.text = GameManager.Instance.GetScore().ToString();
         speed.text = GameManager.Instance.Getspeed().ToString();
+        coins.text = GameManager.Instance.GetCoins().ToString();
     }
 }

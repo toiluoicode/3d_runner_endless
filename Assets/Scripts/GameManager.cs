@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
@@ -11,6 +12,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     int speed;
     int score;
+    public int coins;
     int maxCore;
     bool gameOver;
     private string path;
@@ -26,7 +28,8 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
-        speed = 4   ;
+        coins = 0;
+        speed = 4;
         gameOver = false;
         score = 0;
         path = Application.persistentDataPath + "/save.json";
@@ -35,7 +38,7 @@ public class GameManager : MonoBehaviour
     }
     public void Update()
     {
-        
+
     }
     public float GetScore()
     {
@@ -50,9 +53,9 @@ public class GameManager : MonoBehaviour
         while (!gameOver)
         {
             score += speed;
-            yield return new WaitForSeconds(1f); 
+            yield return new WaitForSeconds(1f);
         }
-       
+
     }
     public void GameOver()
     {
@@ -69,6 +72,7 @@ public class GameManager : MonoBehaviour
     {
         SaveData data = new SaveData();
         data.SetHightScore(maxCore);
+        data.SetCoins(coins);
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(path, json);
     }
@@ -85,6 +89,14 @@ public class GameManager : MonoBehaviour
         {
             maxCore = 0;
         }
+    }
+    public void GiveCoin()
+    {
+        coins += 1;
+    }
+    public int GetCoins()
+    {
+        return coins;
     }
 
 }
